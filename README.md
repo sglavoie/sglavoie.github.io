@@ -14,6 +14,18 @@ The site is deployed to **[Cloudflare Pages](https://pages.cloudflare.com/)**, w
 
 ## How to use
 
+Run `just` to list the project tasks. The recipes wrap the Hugo, Pagefind and maintenance commands shown below.
+
+| Command | Action |
+| --- | --- |
+| `just dev` | Start the live-reloading Hugo server. Use `just dev -D` to include drafts. |
+| `just preview` | Preview the production site locally with search. |
+| `just build` | Generate the production site and search index in `public/`. |
+| `just check` | Run the site checks. Pass a directory to keep the build. |
+| `just check-external-links` | Check outbound links. Accepts `--redirects` and an optional build directory. |
+| `just seo-audit` | Build the site and report SEO baseline metrics. |
+| `just refresh-projects` | Update `data/projects.json` using the GitHub CLI. |
+
 ### Develop locally (fast iteration, no search)
 
 ```bash
@@ -22,7 +34,7 @@ hugo server
 
 Then open <http://localhost:1313/>. Live-reloads on content changes.
 
-Search is **not** available in this mode: `hugo server` serves from memory and never writes `public/`, so Pagefind has nothing to index. Use the preview command below when search needs to be exercised.
+Use `just preview` to test search with a fresh Pagefind index. The Hugo development server does not run Pagefind when content changes.
 
 ### Preview production build locally (with search)
 
