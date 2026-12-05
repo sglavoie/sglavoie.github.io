@@ -17,7 +17,7 @@ repos:
         entry: scripts/check-site.sh
         language: script
         pass_filenames: false
-        files: ^(content|layouts|assets|static|archetypes|hugo\.toml)
+        files: ^(content|data/|layouts|assets|static|archetypes|hugo\.toml)
       - id: check-lastmod
         name: check that revised posts bump lastmod
         entry: scripts/check-lastmod.py

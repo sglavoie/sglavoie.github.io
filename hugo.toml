@@ -38,6 +38,9 @@ description = "Posts and writings by Sébastien Lavoie. Customization setups and
   name = "Resume"
   url = "/resume/"
 [[params.intro_links]]
+  name = "Projects"
+  url = "/projects/"
+[[params.intro_links]]
   name = "RSS feed"
   url = "/feeds/sglavoie.rss.xml"
 

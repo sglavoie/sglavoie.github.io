@@ -757,3 +757,63 @@ span.stats__label {
   color: var(--link-hover);
   text-decoration: underline;
 }
+
+/* ---------- Projects ---------- */
+
+.projects__intro {
+  max-width: 55ch;
+  margin: 0.6rem 0 0;
+  color: var(--ink-secondary);
+  font: 1.15rem/1.5 var(--font-serif);
+}
+
+.project {
+  display: grid;
+  align-items: center;
+  gap: 1rem;
+  padding-block: clamp(1.25rem, 4vw, 2rem);
+  border-top: 1px solid var(--border-soft);
+}
+
+.project__image {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--border-soft);
+  border-radius: 0.5rem;
+}
+
+.project h2 {
+  margin: 0;
+  font: 600 1.55rem/1.15 var(--font-serif);
+  overflow-wrap: anywhere;
+}
+
+.project p {
+  margin: 0.5rem 0 0;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin-top: 0.85rem;
+  font-size: 0.95rem;
+}
+
+.project__links a:first-child {
+  font-weight: 650;
+}
+
+.project__links a:hover,
+.project__links a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (min-width: 38rem) {
+  .project:has(.project__image) {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+}

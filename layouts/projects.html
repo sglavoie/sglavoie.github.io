@@ -1,0 +1,39 @@
+{{ define "title" }} &ndash; {{ .Title }}{{ end }}
+
+{{ define "main" }}
+<article class="projects discovery-page" data-pagefind-body>
+  <header class="article_title discovery-page__header">
+    <h1>{{ .Title }}</h1>
+    <p class="projects__intro">{{ .Description }}</p>
+  </header>
+  {{- $projects := slice }}
+  {{- range hugo.Data.projects }}
+    {{- $details := index $.Params.projects (lower .name) | default dict }}
+    {{- $website := .website }}
+    {{- if and (not $website) $details.approved_website (in .candidates $details.approved_website) }}
+      {{- $website = $details.approved_website }}
+    {{- end }}
+    {{- if $website }}
+      {{- $projects = $projects | append (merge . $details (dict "website" $website "order" ($details.order | default 1000))) }}
+    {{- end }}
+  {{- end }}
+  {{- range $i, $project := sort $projects "order" }}
+  {{- $title := .title | default .name }}
+  <section class="project" aria-labelledby="project-{{ .name | urlize }}">
+    {{- with .image }}
+      {{- $image := resources.Get (printf "images/projects/%s" .) }}
+      <img class="project__image" src="{{ $image.RelPermalink }}" width="{{ $image.Width }}" height="{{ $image.Height }}"
+        alt="{{ $project.alt }}"{{ if $i }} loading="lazy"{{ end }} />
+    {{- end }}
+    <div>
+      <h2 id="project-{{ .name | urlize }}">{{ $title }}</h2>
+      {{ with .summary | default .description }}<p>{{ . }}</p>{{ end }}
+      <div class="project__links">
+        <a href="{{ .website }}">{{ .action | default (printf "Visit %s" $title) }} <span aria-hidden="true">&nearr;</span></a>
+        <a href="{{ .source }}" aria-label="{{ $title }} source on GitHub">Source on GitHub</a>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+</article>
+{{ end }}

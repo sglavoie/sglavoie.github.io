@@ -40,6 +40,12 @@ hugo --minify && npx -y pagefind --site public
 
 The built site is written to `public/`. Cloudflare Pages runs this exact command (build command in dashboard) with output directory `public`.
 
+### Refresh the Projects page
+
+Run `python3 scripts/refresh-projects.py` with the GitHub CLI (`gh`) configured, then review the diff in `data/projects.json`. The script reads the Website field from public, non-fork, non-archived repositories owned by sglavoie, skipping this site. When a repository has links only in its description, it records them as candidates and prints them for review. To publish a candidate, set `approved_website` to its exact URL under that repository’s lowercase name in the Projects page front matter. Hugo builds from the checked-in snapshot.
+
+Edit `content/projects.md` to set display order, titles, summaries, link labels, and screenshot alt text. Images live in `static/images/projects/`. New projects appear alphabetically after the ordered entries and use the repository description until customized.
+
 ### Check links and SEO
 
 ```bash

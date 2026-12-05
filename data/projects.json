@@ -1,0 +1,20 @@
+[
+  {
+    "name": "LaunchGrid",
+    "source": "https://github.com/sglavoie/LaunchGrid",
+    "description": "A free, full-screen Launchpad-style app grid for macOS 14+: pages, folders and type-to-search, one keystroke away.",
+    "website": "https://launchgrid.sglavoie.com"
+  },
+  {
+    "name": "seneca",
+    "source": "https://github.com/sglavoie/seneca",
+    "description": "A private Stoic evening review for the Mac and iPhone: a few questions each night, tomorrow's intention carried forward, and nothing sent to any server.",
+    "website": "https://seneca.sglavoie.com"
+  },
+  {
+    "name": "zoomflow",
+    "source": "https://github.com/sglavoie/zoomflow",
+    "description": "Build, explore and export drill-down D2 diagrams in the browser, with offline interactive HTML export",
+    "website": "https://sglavoie.github.io/zoomflow/"
+  }
+]
