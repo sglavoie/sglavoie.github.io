@@ -43,8 +43,14 @@
     "image": "launchgrid.webp",
     "alt": "The Social folder open in LaunchGrid, with Discord, FaceTime and Messages grouped together."
   },
-  "seneca": {
+  "cmdthat": {
     "order": 7,
+    "summary": "Switch between Mac apps and their windows with Option-Tab. Pin a window to a number key to jump back to it, or tile windows from several apps side by side.",
+    "image": "cmdthat.webp",
+    "alt": "CmdThat’s switcher shows six recent apps with Browser selected and its five windows listed below."
+  },
+  "seneca": {
+    "order": 8,
     "title": "Seneca",
     "summary": "Take a few minutes each evening to write down what went well and what you’d change. Seneca brings that intention back the next night.",
     "action": "Visit Seneca",
@@ -52,26 +58,26 @@
     "alt": "Seneca’s evening reflection on an iPhone, with yesterday’s intention and space to write."
   },
   "agent-session-loop": {
-    "order": 8,
+    "order": 9,
     "title": "Agent Session Loop",
     "summary": "Split a coding plan into sessions an agent can run one at a time. Check the plan before it starts, answer questions during a run, and review the result of each session."
   },
   "brainnotes": {
-    "order": 9,
+    "order": 10,
     "title": "Brain Notes",
     "summary": "Explore a folder of Markdown notes from the terminal or browser. Follow links between ideas, save searches, and preview edits across many notes at once."
   },
   "deps-handler": {
-    "order": 10,
+    "order": 11,
     "summary": "Review Dependabot pull requests across your repositories in one place. Preview which updates are ready to merge and send major upgrades for a closer review."
   },
   "ai-sloppy-paste": {
-    "order": 11,
+    "order": 12,
     "title": "AI Sloppy Paste",
     "summary": "Keep reusable text snippets in the Mac menu bar. Open the picker with a shortcut, fill in the placeholders, and paste into the app you were using."
   },
   "commscoach": {
-    "order": 12,
+    "order": 13,
     "summary": "Keep a conversation journal in the terminal. Get AI feedback on an exchange, track a communication goal, and pull up notes before your next conversation with someone."
   }
 }

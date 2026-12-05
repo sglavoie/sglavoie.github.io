@@ -20,6 +20,11 @@
     "description": "A Go CLI and browser workspace for a plain-Markdown notes vault: one query language, link graph, safe previewed bulk edits."
   },
   {
+    "name": "CmdThat",
+    "source": "https://github.com/sglavoie/CmdThat",
+    "description": ""
+  },
+  {
     "name": "commscoach",
     "source": "https://github.com/sglavoie/commscoach",
     "description": ""
