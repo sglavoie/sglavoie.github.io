@@ -8,12 +8,12 @@
   </header>
   {{- $projects := slice }}
   {{- range hugo.Data.projects }}
-    {{- $details := index $.Params.projects (lower .name) | default dict }}
+    {{- $details := index hugo.Data.portfolio (lower .name) | default dict }}
     {{- $website := .website }}
     {{- if and (not $website) $details.approved_website (in .candidates $details.approved_website) }}
       {{- $website = $details.approved_website }}
     {{- end }}
-    {{- if $website }}
+    {{- if or $website $details }}
       {{- $projects = $projects | append (merge . $details (dict "website" $website "order" ($details.order | default 1000))) }}
     {{- end }}
   {{- end }}
@@ -29,7 +29,9 @@
       <h2 id="project-{{ .name | urlize }}">{{ $title }}</h2>
       {{ with .summary | default .description }}<p>{{ . }}</p>{{ end }}
       <div class="project__links">
-        <a href="{{ .website }}">{{ .action | default (printf "Visit %s" $title) }} <span aria-hidden="true">&nearr;</span></a>
+        {{- with .website }}
+        <a href="{{ . }}">{{ $project.action | default (printf "Visit %s" $title) }} <span aria-hidden="true">&nearr;</span></a>
+        {{- end }}
         <a href="{{ .source }}" aria-label="{{ $title }} source on GitHub">Source on GitHub</a>
       </div>
     </div>

@@ -1,9 +1,55 @@
 [
   {
+    "name": "agent-session-loop",
+    "source": "https://github.com/sglavoie/agent-session-loop",
+    "description": "Agent Session Loop (asl): run split agent session plans, plus the ASL Workbench and skills"
+  },
+  {
+    "name": "agentmux",
+    "source": "https://github.com/sglavoie/agentmux",
+    "description": "Manage Claude Code, Codex, and GitHub Copilot CLI sessions from a terminal dashboard or native macOS app, with persistent sessions, conversation history, and Git worktrees."
+  },
+  {
+    "name": "AI-Sloppy-Paste",
+    "source": "https://github.com/sglavoie/AI-Sloppy-Paste",
+    "description": "A convenient copy and paste tool with custom grammar to insert variable items."
+  },
+  {
+    "name": "brainnotes",
+    "source": "https://github.com/sglavoie/brainnotes",
+    "description": "A Go CLI and browser workspace for a plain-Markdown notes vault: one query language, link graph, safe previewed bulk edits."
+  },
+  {
+    "name": "commscoach",
+    "source": "https://github.com/sglavoie/commscoach",
+    "description": ""
+  },
+  {
+    "name": "deps-handler",
+    "source": "https://github.com/sglavoie/deps-handler",
+    "description": "Merges safe Dependabot PRs across your repositories and reports what needs fixing, with optional AI review for major updates."
+  },
+  {
+    "name": "docket",
+    "source": "https://github.com/sglavoie/docket",
+    "description": "Local-first, keyboard-driven task manager for the terminal. Your tasks live in readable Markdown files."
+  },
+  {
     "name": "LaunchGrid",
     "source": "https://github.com/sglavoie/LaunchGrid",
     "description": "A free, full-screen Launchpad-style app grid for macOS 14+: pages, folders and type-to-search, one keystroke away.",
     "website": "https://launchgrid.sglavoie.com"
+  },
+  {
+    "name": "meditaring",
+    "source": "https://github.com/sglavoie/meditaring",
+    "description": "Notice. Come back. Grow a ring.",
+    "website": "https://meditaring.sglavoie.com"
+  },
+  {
+    "name": "muse",
+    "source": "https://github.com/sglavoie/muse",
+    "description": "A keyboard-driven music player for your local library, with a terminal UI for macOS and Linux, a macOS desktop app, smart playlists, and Auto-DJ. Powered by Go and mpv."
   },
   {
     "name": "seneca",

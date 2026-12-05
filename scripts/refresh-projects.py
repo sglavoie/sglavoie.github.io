@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh the Hugo portfolio from the website fields of public GitHub repos."""
+"""Refresh metadata for curated projects and public repos with websites."""
 
 import json
 import re
@@ -40,7 +40,7 @@ def description_links(description):
     return links
 
 
-def collect(repositories):
+def collect(repositories, portfolio):
     projects = []
     for repo in repositories:
         name = repo["name"]
@@ -55,10 +55,11 @@ def collect(repositories):
             if repo["homepage"]:
                 print(f"Review invalid website for {name}: {repo['homepage']}", file=sys.stderr)
             candidates = description_links(description)
-            if not candidates:
+            if candidates:
+                project["candidates"] = candidates
+                print(f"Review description links for {name}: {', '.join(candidates)}", file=sys.stderr)
+            elif name.lower() not in portfolio:
                 continue
-            project["candidates"] = candidates
-            print(f"Review description links for {name}: {', '.join(candidates)}", file=sys.stderr)
         projects.append(project)
     return sorted(projects, key=lambda project: project["name"].casefold())
 
@@ -68,7 +69,8 @@ def main():
     result = subprocess.check_output([
         "gh", "api", "--paginate", "--slurp", "users/sglavoie/repos?type=owner&per_page=100",
     ])
-    projects = collect(repo for page in json.loads(result) for repo in page)
+    portfolio = json.loads(OUTPUT.with_name("portfolio.json").read_text(encoding="utf-8"))
+    projects = collect((repo for page in json.loads(result) for repo in page), portfolio)
     with NamedTemporaryFile(mode="w", encoding="utf-8", dir=OUTPUT.parent, delete=False) as temp:
         json.dump(projects, temp, indent=2, ensure_ascii=False)
         temp.write("\n")
